@@ -1,0 +1,160 @@
+@import "plugins/themes";
+
+@mixin theme-tcm-light {
+  --body-background: #f5efe1;
+  --body-background-tint: none;
+
+  --body-font-color: #2d2416;
+
+  --color-link: #a8422e;
+  --color-visited-link: #7a2f22;
+
+  --icon-filter: none;
+
+  --gray-100: #ece4cf;
+  --gray-200: #d5c9a8;
+  --gray-500: #8a7d5c;
+
+  --color-accent-default: #8a7d5c;
+  --color-accent-note: #3b7d6e;
+  --color-accent-tip: #5a7d3a;
+  --color-accent-important: #8b4a2e;
+  --color-accent-warning: #c78540;
+  --color-accent-caution: #a8422e;
+
+  --color-accent-info: #3b7d6e;
+  --color-accent-success: #5a7d3a;
+  --color-accent-danger: #a8422e;
+}
+
+@mixin theme-tcm-dark {
+  --body-background: #1a1f2e;
+  --body-background-tint: none;
+
+  --body-font-color: #e8dcc4;
+
+  --color-link: #d4a84b;
+  --color-visited-link: #b8893a;
+
+  --icon-filter: brightness(0) invert(1);
+
+  --gray-100: #262d3d;
+  --gray-200: #3a4256;
+  --gray-500: #8a90a0;
+
+  --color-accent-default: #8a90a0;
+  --color-accent-note: #6da89a;
+  --color-accent-tip: #9ac56a;
+  --color-accent-important: #d4a84b;
+  --color-accent-warning: #e8a24a;
+  --color-accent-caution: #d06a58;
+
+  --color-accent-info: #6da89a;
+  --color-accent-success: #9ac56a;
+  --color-accent-danger: #d06a58;
+}
+
+@mixin theme-tcm-auto {
+  @include theme-tcm-light;
+
+  @media (prefers-color-scheme: dark) {
+    @include theme-tcm-dark;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans SC",
+    "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  line-height: 1.8;
+}
+
+blockquote {
+  border-left: 3px solid var(--color-accent-note);
+  margin: 1.2em 0;
+  padding: 0.4em 1.2em;
+  background: var(--gray-100);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  color: var(--body-font-color);
+  opacity: 0.92;
+}
+
+.book-page h1 {
+  border-bottom: 2px solid var(--gray-200);
+  padding-bottom: 0.4em;
+  margin-bottom: 1em;
+}
+
+.book-page h2 {
+  position: relative;
+  padding-left: 0.8em;
+}
+.book-page h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  bottom: 0.3em;
+  width: 4px;
+  background: var(--color-link);
+  border-radius: 2px;
+}
+
+.book-menu .book-menu-content,
+.book-toc .book-toc-content {
+  background: var(--gray-100);
+}
+
+.book-menu a.active {
+  font-weight: 600;
+}
+
+.book-menu a[href]:hover {
+  opacity: 1;
+  color: var(--color-link);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+th, td {
+  border: 1px solid var(--gray-200);
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+
+th {
+  background: var(--gray-100);
+  font-weight: 600;
+}
+
+code {
+  background: var(--gray-100);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+pre {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 1em;
+  overflow-x: auto;
+}
+
+img {
+  max-width: 100%;
+  border-radius: var(--border-radius);
+}
+
+.book-menu .book-brand a {
+  color: var(--body-font-color);
+}
