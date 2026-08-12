@@ -12,3 +12,4 @@ resources/
 # IDE
 .idea/
 .vscode/
+.trae-html-share-packages/
