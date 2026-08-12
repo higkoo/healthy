@@ -1,0 +1,15 @@
+---
+title: "关于"
+date: 2022-11-22T11:22:33+08:00
+draft: false
+---
+# 读书笔记
+
+#### 介绍
+活到老，学到老。
+
+#### 附加信息
+ - 网站： [onehealthy.gitee.io/readingnotes](https://higkoo.github.io/healthy)
+ - 仓库： [gitee.com/onehealthy/readingnotes](https://github.com/higkoo/healthy)
+ - 知乎： [www.zhihu.com/people/biliops](https://www.zhihu.com/people/biliops/posts)
+ - B站： [space.bilibili.com/10328533](https://space.bilibili.com/10328533)
