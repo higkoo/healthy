@@ -10,6 +10,7 @@ publishDir = 'public'
   description = '健康，在路上。'
   copyright = 'Copyright (c) 2023, Higkoo'
   BookSection = '/'
+  BookTheme = 'tcm-auto'
   BookToC = true
   BookSearch = false
   BookComments = false
