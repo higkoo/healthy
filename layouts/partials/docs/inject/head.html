@@ -1,5 +1,5 @@
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1f2e">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f4f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b14">
 
 <style>
 .home-intro {
@@ -8,6 +8,10 @@
 .home-intro h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
+  background: linear-gradient(120deg, var(--color-link) 0%, var(--color-accent-important) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .home-intro .subtitle {
   color: var(--gray-500);
@@ -25,17 +29,33 @@
   display: block;
   padding: 1.5rem;
   border: 1px solid var(--gray-200);
-  border-radius: 8px;
+  border-radius: 10px;
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
   background: var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+.topic::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-link) 0%, var(--color-accent-important) 100%);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
 }
 .topic:hover {
   border-color: var(--color-link);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.15);
   text-decoration: none;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+.topic:hover::before {
+  transform: scaleX(1);
 }
 .topic h3 {
   margin: 0 0 0.5rem 0;
@@ -64,15 +84,26 @@
 .wiki-index table {
   width: 100%;
   border-collapse: collapse;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--gray-200);
 }
 .wiki-index th, .wiki-index td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   text-align: left;
   border-bottom: 1px solid var(--gray-200);
+  border: none;
 }
 .wiki-index th {
-  background: var(--gray-100);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.08) 0%, rgba(176, 102, 255, 0.05) 100%);
   font-weight: 600;
+  color: var(--color-link);
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wiki-index tr:hover td {
+  background: rgba(0, 229, 255, 0.04);
 }
 
 @media screen and (max-width: 600px) {
