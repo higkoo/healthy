@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -29,6 +31,26 @@ jobs:
 
       - name: Build
         run: hugo --minify
+
+      - name: Verify build output
+        run: |
+          echo "=== public/ directory contents ==="
+          ls -la public/ | head -20
+          echo ""
+          echo "=== index.html size and preview ==="
+          wc -c public/index.html
+          head -3 public/index.html
+          echo ""
+          echo "=== 404.html size ==="
+          wc -c public/404.html
+          echo ""
+          echo "=== CSS files ==="
+          ls -la public/*.css 2>/dev/null || echo "No CSS files found"
+          echo ""
+          if [ ! -s public/index.html ]; then
+            echo "ERROR: public/index.html is empty or missing!"
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
